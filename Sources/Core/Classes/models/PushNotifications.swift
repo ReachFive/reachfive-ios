@@ -32,6 +32,7 @@ public class PushDevice: Codable {
 
 struct PushDeviceRegistrationRequest: DictionaryEncodable {
     let platform = "IOS"
+    let provider = "apns"
     let pushToken: String
     let appVersion: String?
     let environment: ApnsEnvironment
