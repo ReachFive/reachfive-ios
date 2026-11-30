@@ -24,6 +24,7 @@ enum SecurityRows: Int, CaseIterable {
     case Addresses
     case CustomFields
     case Consents
+    case CibaRequest
 }
 
 extension ProfileController {
@@ -183,6 +184,8 @@ extension ProfileController: UITableViewDelegate {
                         navigationController?.pushViewController(sessionDevicesVC, animated: true)
                     }
                 }
+            case .CibaRequest:
+                navigationController?.pushViewController(CibaApprovalViewController(), animated: true)
             default:
                 break
             }
@@ -335,6 +338,8 @@ extension ProfileController: UITableViewDataSource {
         case .Consents:
             cell.textLabel?.text = "Consents"
             cell.detailTextLabel?.text = "\(profile.consents?.count ?? 0)"
+        case .CibaRequest:
+            cell.textLabel?.text = "Pending CIBA Request"
         }
         return cell
     }

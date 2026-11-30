@@ -321,7 +321,10 @@ final class CibaApprovalViewController: UIViewController {
         super.viewDidLoad()
         title = "Demande de connexion"
         view.backgroundColor = .systemBackground
-        navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in self?.dismiss(animated: true) })
+        // Presented from a notification, the screen needs its own way out; pushed from the profile, it has the back button
+        if navigationController?.viewControllers.first === self {
+            navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in self?.dismiss(animated: true) })
+        }
 
         label.numberOfLines = 0
         label.font = .preferredFont(forTextStyle: .body)
