@@ -195,7 +195,8 @@ extension ProfileController: UITableViewDelegate {
                     tableView.reloadRows(at: [indexPath], with: .none)
                 }
             case .CibaRequest:
-                navigationController?.pushViewController(CibaApprovalViewController(), animated: true)
+                let storyboard = UIStoryboard(name: "Main", bundle: nil)
+                navigationController?.pushViewController(storyboard.instantiateViewController(withIdentifier: "CibaApprovalViewController"), animated: true)
             default:
                 break
             }

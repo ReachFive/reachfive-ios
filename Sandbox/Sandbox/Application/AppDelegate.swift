@@ -3,7 +3,6 @@ import Foundation
 import Reach5
 import Reach5Facebook
 import Reach5Google
-import LocalAuthentication
 import UIKit
 import UserNotifications
 
@@ -315,106 +314,8 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         }
         // A tap or Approve: show the request, which the user approves only after authenticating again
         guard let rootViewController = window?.rootViewController else { return }
-        let approval = UINavigationController(rootViewController: CibaApprovalViewController())
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let approval = UINavigationController(rootViewController: storyboard.instantiateViewController(withIdentifier: "CibaApprovalViewController"))
         (rootViewController.presentedViewController ?? rootViewController).present(approval, animated: true)
-    }
-}
-
-/// Shows the pending CIBA request as the server describes it, not as the notification did, and records the
-/// user's decision. Approving requires the device owner's authentication (Face ID, Touch ID or passcode).
-final class CibaApprovalViewController: UIViewController {
-    private var request: CibaRequest?
-    private let label = UILabel()
-    private let approveButton = UIButton(type: .system)
-    private let denyButton = UIButton(type: .system)
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        title = "Demande de connexion"
-        view.backgroundColor = .systemBackground
-        // Presented from a notification, the screen needs its own way out; pushed from the profile, it has the back button
-        if navigationController?.viewControllers.first === self {
-            navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in self?.dismiss(animated: true) })
-        }
-
-        label.numberOfLines = 0
-        label.font = .preferredFont(forTextStyle: .body)
-        label.adjustsFontForContentSizeCategory = true
-        label.text = "Chargement…"
-        approveButton.setTitle("Approuver", for: .normal)
-        denyButton.setTitle("Refuser", for: .normal)
-        denyButton.tintColor = .systemRed
-        approveButton.accessibilityIdentifier = "ciba.approve"
-        denyButton.accessibilityIdentifier = "ciba.deny"
-        approveButton.isEnabled = false
-        denyButton.isEnabled = false
-        approveButton.addAction(UIAction { [weak self] _ in self?.approve() }, for: .touchUpInside)
-        denyButton.addAction(UIAction { [weak self] _ in self?.decide(.deny) }, for: .touchUpInside)
-
-        let stack = UIStackView(arrangedSubviews: [label, approveButton, denyButton])
-        stack.axis = .vertical
-        stack.spacing = 16
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stack)
-        NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
-            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
-        ])
-
-        Task { await load() }
-    }
-
-    private func load() async {
-        guard let authToken = AppDelegate.storage.getToken() else {
-            label.text = "Aucun utilisateur connecté"
-            return
-        }
-        do {
-            let request = try await AppDelegate.withFreshToken(potentiallyStale: authToken) { token in
-                try await AppDelegate.reachfive().getOngoingCibaRequest(authToken: token)
-            }
-            self.request = request
-            label.text = """
-            \(request.clientName ?? request.clientId) demande à vous connecter.
-
-            \(request.bindingMessage ?? "")
-
-            Expire : \(request.expiresAt)
-            """
-            approveButton.isEnabled = true
-            denyButton.isEnabled = true
-        } catch {
-            label.text = "Aucune demande en attente\n\n\(error.localizedDescription)"
-        }
-    }
-
-    private func approve() {
-        let context = LAContext()
-        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Approuver la connexion") { success, error in
-            Task { @MainActor in
-                if success {
-                    self.decide(.approve)
-                } else {
-                    self.label.text = "Authentification refusée : \(error?.localizedDescription ?? "")"
-                }
-            }
-        }
-    }
-
-    private func decide(_ decision: CibaDecision) {
-        guard let request, let authToken = AppDelegate.storage.getToken() else { return }
-        approveButton.isEnabled = false
-        denyButton.isEnabled = false
-        Task {
-            do {
-                try await AppDelegate.withFreshToken(potentiallyStale: authToken) { token in
-                    try await AppDelegate.reachfive().decideCibaRequest(authReqId: request.authReqId, decision: decision, authToken: token)
-                }
-                label.text = decision == .approve ? "Connexion approuvée" : "Connexion refusée"
-            } catch {
-                label.text = "Échec : \(error.localizedDescription)"
-            }
-        }
     }
 }

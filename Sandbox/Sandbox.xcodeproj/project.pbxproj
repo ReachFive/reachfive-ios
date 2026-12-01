@@ -49,6 +49,7 @@
 		3417FF7022FB11CD0009EC84 /* LoginWithPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3417FF6F22FB11CD0009EC84 /* LoginWithPasswordController.swift */; };
 		34797ABD22A9607D00ED093C /* SignupController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34797ABC22A9607D00ED093C /* SignupController.swift */; };
 		349E16EC230BEBBF002EA06B /* UpdatePasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 349E16EB230BEBBF002EA06B /* UpdatePasswordController.swift */; };
+		CA11BA022FD0000000C1BA01 /* CibaApprovalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA11BA012FD0000000C1BA01 /* CibaApprovalViewController.swift */; };
 		9987CBB32FCDD182006DF706 /* SessionDevicesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9987CBB22FCDD17B006DF706 /* SessionDevicesViewController.swift */; };
 		99E4472F2B863AB300EC7559 /* ProfileContentTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E4472E2B863AB300EC7559 /* ProfileContentTableView.swift */; };
 		A00000022E2ED7F100B26535 /* SessionDeviceCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000012E2ED7F100B26535 /* SessionDeviceCell.swift */; };
@@ -111,6 +112,7 @@
 		3417FF6F22FB11CD0009EC84 /* LoginWithPasswordController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginWithPasswordController.swift; sourceTree = "<group>"; };
 		34797ABC22A9607D00ED093C /* SignupController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupController.swift; sourceTree = "<group>"; };
 		349E16EB230BEBBF002EA06B /* UpdatePasswordController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePasswordController.swift; sourceTree = "<group>"; };
+		CA11BA012FD0000000C1BA01 /* CibaApprovalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CibaApprovalViewController.swift; sourceTree = "<group>"; };
 		9987CBB22FCDD17B006DF706 /* SessionDevicesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDevicesViewController.swift; sourceTree = "<group>"; };
 		99E4472E2B863AB300EC7559 /* ProfileContentTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileContentTableView.swift; sourceTree = "<group>"; };
 		A00000012E2ED7F100B26535 /* SessionDeviceCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDeviceCell.swift; sourceTree = "<group>"; };
@@ -145,6 +147,7 @@
 		2A65D1202E4252BB004B0004 /* Profile subviews */ = {
 			isa = PBXGroup;
 			children = (
+				CA11BA012FD0000000C1BA01 /* CibaApprovalViewController.swift */,
 				9987CBB22FCDD17B006DF706 /* SessionDevicesViewController.swift */,
 				2A65D1212E4253BE004B0004 /* MfaController.swift */,
 				2A65D1222E4253BE004B0004 /* PasskeyCredentialController.swift */,
@@ -457,6 +460,7 @@
 				2AB299EF2C0E29F900D0C5C8 /* RecoveryEndController.swift in Sources */,
 				99E4472F2B863AB300EC7559 /* ProfileContentTableView.swift in Sources */,
 				2AB299ED2C0E29E300D0C5C8 /* RecoveryStartController.swift in Sources */,
+				CA11BA022FD0000000C1BA01 /* CibaApprovalViewController.swift in Sources */,
 				9987CBB32FCDD182006DF706 /* SessionDevicesViewController.swift in Sources */,
 				2A0757F9296F49B10072869F /* PasskeyAutoFillController.swift in Sources */,
 				2A1079E929721DAC00431655 /* NativePasswordController.swift in Sources */,

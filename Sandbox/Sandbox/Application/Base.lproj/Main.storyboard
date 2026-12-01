@@ -2188,6 +2188,62 @@
             </objects>
             <point key="canvasLocation" x="-1100" y="1598"/>
         </scene>
+        <!--Sign-in Request-->
+        <scene sceneID="Cba-Sc-001">
+            <objects>
+                <viewController storyboardIdentifier="CibaApprovalViewController" id="Cba-Vc-001" userLabel="Sign-in Request" customClass="CibaApprovalViewController" customModule="Sandbox" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Cba-Vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Cba-St-001">
+                                <rect key="frame" x="16" y="86" width="370" height="128"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading…" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cba-Lb-001" userLabel="Request label">
+                                        <rect key="frame" x="0.0" y="0.0" width="370" height="20.333333333333332"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cba-Bt-001" userLabel="Approve button">
+                                        <rect key="frame" x="0.0" y="36.333333333333336" width="370" height="30"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="ciba.approve"/>
+                                        <state key="normal" title="Approve"/>
+                                        <connections>
+                                            <action selector="approve:" destination="Cba-Vc-001" eventType="touchUpInside" id="Cba-Ac-001"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cba-Bt-002" userLabel="Deny button">
+                                        <rect key="frame" x="0.0" y="82.333333333333343" width="370" height="30"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="ciba.deny"/>
+                                        <color key="tintColor" systemColor="systemRedColor"/>
+                                        <state key="normal" title="Deny"/>
+                                        <connections>
+                                            <action selector="deny:" destination="Cba-Vc-001" eventType="touchUpInside" id="Cba-Ac-002"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Cba-Sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Cba-St-001" firstAttribute="top" secondItem="Cba-Sa-001" secondAttribute="top" constant="24" id="Cba-Ct-001"/>
+                            <constraint firstItem="Cba-St-001" firstAttribute="leading" secondItem="Cba-Vw-001" secondAttribute="leadingMargin" id="Cba-Ct-002"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="Cba-St-001" secondAttribute="trailing" id="Cba-Ct-003"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Sign-in Request" id="Cba-Ni-001"/>
+                    <connections>
+                        <outlet property="approveButton" destination="Cba-Bt-001" id="Cba-Ou-002"/>
+                        <outlet property="denyButton" destination="Cba-Bt-002" id="Cba-Ou-003"/>
+                        <outlet property="requestLabel" destination="Cba-Lb-001" id="Cba-Ou-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Cba-Fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="1598"/>
+        </scene>
     </scenes>
     <resources>
         <image name="Reach5" width="821.427978515625" height="321.42800903320312"/>
