@@ -145,6 +145,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         notificationCenter.setNotificationCategories([ReachFive.cibaNotificationCategory])
         notificationCenter.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             print("Notification authorization granted=\(granted) error=\(String(describing: error))")
+            Task { @MainActor in Self.notificationsAllowed = granted }
         }
         // The device token does not depend on the user's answer to the authorization prompt
         application.registerForRemoteNotifications()
@@ -160,6 +161,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         print("APNs registration failed: \(error)")
+        Self.pushDeviceStatus = "APNs failed: \(error.localizedDescription)"
     }
 
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
@@ -257,12 +259,19 @@ extension UITableView {
 
 extension AppDelegate {
     @MainActor static var apnsDeviceToken: Data?
+    /// What the profile shows of the push registration, which otherwise only reaches the console
+    @MainActor static var pushDeviceStatus = "Waiting for APNs token"
+    @MainActor static var notificationsAllowed: Bool?
 
     /// Registers the device for the logged-in user, once both the APNs token and an access token are known:
     /// at each launch, and after each login.
     @MainActor
     static func registerPushDevice() async {
-        guard let deviceToken = apnsDeviceToken, let authToken = storage.getToken() else { return }
+        guard let deviceToken = apnsDeviceToken else { return }
+        guard let authToken = storage.getToken() else {
+            pushDeviceStatus = "Not logged in"
+            return
+        }
         #if DEBUG
             let environment = ApnsEnvironment.sandbox
         #else
@@ -274,8 +283,10 @@ extension AppDelegate {
             }
             UserDefaults.standard.set(device.id, forKey: "pushDeviceId")
             print("Push device registered: \(device.id) \(device.maskedToken)")
+            pushDeviceStatus = "Registered \(device.maskedToken)"
         } catch {
             print("Push device registration failed: \(error)")
+            pushDeviceStatus = "Failed: \(error.localizedDescription)"
         }
     }
 }

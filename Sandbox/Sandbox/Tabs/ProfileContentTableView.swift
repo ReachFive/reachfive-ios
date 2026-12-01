@@ -24,6 +24,7 @@ enum SecurityRows: Int, CaseIterable {
     case Addresses
     case CustomFields
     case Consents
+    case PushDevice
     case CibaRequest
 }
 
@@ -184,6 +185,15 @@ extension ProfileController: UITableViewDelegate {
                         navigationController?.pushViewController(sessionDevicesVC, animated: true)
                     }
                 }
+            case .PushDevice:
+                guard AppDelegate.apnsDeviceToken != nil else {
+                    UIApplication.shared.registerForRemoteNotifications()
+                    return
+                }
+                Task {
+                    await AppDelegate.registerPushDevice()
+                    tableView.reloadRows(at: [indexPath], with: .none)
+                }
             case .CibaRequest:
                 navigationController?.pushViewController(CibaApprovalViewController(), animated: true)
             default:
@@ -338,6 +348,11 @@ extension ProfileController: UITableViewDataSource {
         case .Consents:
             cell.textLabel?.text = "Consents"
             cell.detailTextLabel?.text = "\(profile.consents?.count ?? 0)"
+        case .PushDevice:
+            cell.textLabel?.text = "Push Device"
+            cell.accessoryType = .none
+            let alerts = AppDelegate.notificationsAllowed == false ? " · alerts off" : ""
+            cell.detailTextLabel?.text = AppDelegate.pushDeviceStatus + alerts
         case .CibaRequest:
             cell.textLabel?.text = "Pending CIBA Request"
         }
