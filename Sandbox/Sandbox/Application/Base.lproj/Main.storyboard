@@ -293,6 +293,7 @@
                                         </subviews>
                                     </stackView>
                                 </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="pws-St-001" firstAttribute="top" secondItem="pws-Cg-001" secondAttribute="top" constant="20" id="pws-Co-001"/>
                                     <constraint firstItem="pws-St-001" firstAttribute="leading" secondItem="pws-Cg-001" secondAttribute="leading" constant="16" id="pws-Co-002"/>
@@ -630,6 +631,7 @@
                                         </subviews>
                                     </stackView>
                                 </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="rcs-St-001" firstAttribute="top" secondItem="rcs-Cg-001" secondAttribute="top" constant="20" id="rcs-Co-001"/>
                                     <constraint firstItem="rcs-St-001" firstAttribute="leading" secondItem="rcs-Cg-001" secondAttribute="leading" constant="16" id="rcs-Co-002"/>
@@ -1049,6 +1051,7 @@
                                         </subviews>
                                     </stackView>
                                 </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <viewLayoutGuide key="safeArea" id="unique-safe-area-id-001"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
