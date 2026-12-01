@@ -442,74 +442,6 @@
             </objects>
             <point key="canvasLocation" x="-259" y="113"/>
         </scene>
-        <!--Update Password-->
-        <scene sceneID="Qie-X7-E0X">
-            <objects>
-                <viewController storyboardIdentifier="UpdatePasswordController" title="Update Password" id="GDD-43-cxV" customClass="UpdatePasswordController" customModule="Sandbox" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="oh4-V5-P11">
-                        <rect key="frame" x="0.0" y="0.0" width="402" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Username" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WtW-hM-MYq" userLabel="Username label">
-                                <rect key="frame" x="20" y="82" width="78.333333333333329" height="20"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <textField opaque="NO" contentMode="scaleToFill" restorationIdentifier="username" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="L7g-Ud-DNd" userLabel="Username field">
-                                <rect key="frame" x="20" y="112" width="366" height="34"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" textContentType="username"/>
-                            </textField>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="New Password" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qmz-jb-Bep" userLabel="New Password label">
-                                <rect key="frame" x="16" y="156" width="112" height="20"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="mTK-qf-v8M" userLabel="New Password field">
-                                <rect key="frame" x="16" y="186" width="370" height="34"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" secureTextEntry="YES" textContentType="new-password"/>
-                            </textField>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Kzo-Al-lH7">
-                                <rect key="frame" x="16" y="240" width="51" height="30"/>
-                                <state key="normal" title="Update"/>
-                                <connections>
-                                    <action selector="update:" destination="GDD-43-cxV" eventType="touchUpInside" id="gwV-pT-Pte"/>
-                                </connections>
-                            </button>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="W3K-8i-RYY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="W3K-8i-RYY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Kzo-Al-lH7" secondAttribute="trailing" symbolic="YES" id="0vR-R9-6bO"/>
-                            <constraint firstItem="L7g-Ud-DNd" firstAttribute="leading" secondItem="WtW-hM-MYq" secondAttribute="leading" id="6oH-BQ-qoG"/>
-                            <constraint firstItem="WtW-hM-MYq" firstAttribute="top" secondItem="W3K-8i-RYY" secondAttribute="top" constant="20" id="AA2-74-GPz"/>
-                            <constraint firstItem="Qmz-jb-Bep" firstAttribute="leading" secondItem="oh4-V5-P11" secondAttribute="leadingMargin" id="AEB-dL-ykr"/>
-                            <constraint firstItem="WtW-hM-MYq" firstAttribute="leading" secondItem="W3K-8i-RYY" secondAttribute="leading" constant="20" id="GGJ-QD-eS5"/>
-                            <constraint firstItem="mTK-qf-v8M" firstAttribute="trailing" secondItem="oh4-V5-P11" secondAttribute="trailingMargin" id="K9e-yX-lIz"/>
-                            <constraint firstItem="Kzo-Al-lH7" firstAttribute="top" secondItem="mTK-qf-v8M" secondAttribute="bottom" constant="20" id="MzI-cN-Atw"/>
-                            <constraint firstItem="W3K-8i-RYY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Qmz-jb-Bep" secondAttribute="trailing" symbolic="YES" id="NwV-KQ-K3G"/>
-                            <constraint firstItem="L7g-Ud-DNd" firstAttribute="top" secondItem="WtW-hM-MYq" secondAttribute="bottom" constant="10" id="V9Q-gP-uqJ"/>
-                            <constraint firstItem="mTK-qf-v8M" firstAttribute="leading" secondItem="Qmz-jb-Bep" secondAttribute="leading" id="dEY-uH-36r"/>
-                            <constraint firstItem="Qmz-jb-Bep" firstAttribute="top" secondItem="L7g-Ud-DNd" secondAttribute="bottom" constant="10" id="fbb-2y-PyT"/>
-                            <constraint firstItem="L7g-Ud-DNd" firstAttribute="trailing" secondItem="mTK-qf-v8M" secondAttribute="trailing" id="ffj-TP-AiO"/>
-                            <constraint firstItem="mTK-qf-v8M" firstAttribute="top" secondItem="Qmz-jb-Bep" secondAttribute="bottom" constant="10" id="gBT-RD-gAb"/>
-                            <constraint firstItem="Kzo-Al-lH7" firstAttribute="leading" secondItem="mTK-qf-v8M" secondAttribute="leading" id="nGE-9Y-A4c"/>
-                            <constraint firstItem="W3K-8i-RYY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="WtW-hM-MYq" secondAttribute="trailing" id="veT-oz-bFo"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" title="Update password" id="5fh-NY-PHH"/>
-                    <connections>
-                        <outlet property="newPassword" destination="mTK-qf-v8M" id="jyA-Gj-arc"/>
-                        <outlet property="username" destination="L7g-Ud-DNd" id="5bA-iS-nJu"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="mM7-to-ugn" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-318" y="864"/>
-        </scene>
         <!--Recover End-->
         <scene sceneID="egb-zI-9Dm">
             <objects>
@@ -830,54 +762,6 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="IFW-2n-gtg" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-259" y="-606"/>
-        </scene>
-        <!--Edit Profile-->
-        <scene sceneID="yaE-Mz-RLN">
-            <objects>
-                <tableViewController id="ipV-ei-Nra" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="ptj-Ib-otR">
-                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <sections>
-                            <tableViewSection id="3cu-lG-8Xx" userLabel="Edit profile">
-                                <cells>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="UmN-oe-eL3" userLabel="Password Update">
-                                        <rect key="frame" x="0.0" y="50" width="402" height="53"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="UmN-oe-eL3" id="ZkO-TG-FVI">
-                                            <rect key="frame" x="0.0" y="0.0" width="402" height="53"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z5Y-X1-37W">
-                                                    <rect key="frame" x="20" y="11" width="121" height="31"/>
-                                                    <state key="normal" title="Update Password"/>
-                                                    <connections>
-                                                        <segue destination="GDD-43-cxV" kind="show" id="bgL-GS-m04"/>
-                                                    </connections>
-                                                </button>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstItem="z5Y-X1-37W" firstAttribute="top" secondItem="ZkO-TG-FVI" secondAttribute="topMargin" constant="-4" id="HHh-gp-VQ0"/>
-                                                <constraint firstItem="z5Y-X1-37W" firstAttribute="centerY" secondItem="ZkO-TG-FVI" secondAttribute="centerY" id="HW0-Mz-5rl"/>
-                                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="z5Y-X1-37W" secondAttribute="trailing" constant="20" symbolic="YES" id="QUv-W8-3kh"/>
-                                                <constraint firstItem="z5Y-X1-37W" firstAttribute="leading" secondItem="ZkO-TG-FVI" secondAttribute="leadingMargin" id="ZPh-Wl-aNZ"/>
-                                            </constraints>
-                                        </tableViewCellContentView>
-                                    </tableViewCell>
-                                </cells>
-                            </tableViewSection>
-                        </sections>
-                        <connections>
-                            <outlet property="dataSource" destination="ipV-ei-Nra" id="yET-1Z-jdU"/>
-                            <outlet property="delegate" destination="ipV-ei-Nra" id="b6d-RE-KjY"/>
-                        </connections>
-                    </tableView>
-                    <navigationItem key="navigationItem" title="Edit Profile" id="iIE-8Y-8Qt" userLabel="Edit"/>
-                </tableViewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="NaA-mY-R45" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-1066" y="864"/>
         </scene>
         <!--Profile-->
         <scene sceneID="gX4-tg-Rcc">
