@@ -51,6 +51,8 @@
 	<string>1a774a90e2e5ec97b21afcd93ce69909</string>
 	<key>FacebookDisplayName</key>
 	<string>Reach5 SDK Mobile</string>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
 	<key>GIDClientID</key>
 	<string>892435640275-rftg7j8u8dcl1obqro3iof844c7kuutr.apps.googleusercontent.com</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

@@ -48,3 +48,6 @@ DerivedData/
 # End of https://www.gitignore.io/api/xcode
 
 Pods
+
+# Firebase configuration of a developer, see Sandbox/Sandbox/Application/Firebase/README.md
+Sandbox/Application/Firebase/GoogleService-Info.plist

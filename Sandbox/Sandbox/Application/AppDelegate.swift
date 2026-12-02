@@ -1,7 +1,9 @@
 import AuthenticationServices
+import FirebaseCore
 import Foundation
 import Reach5
 import Reach5Facebook
+import Reach5Firebase
 import Reach5Google
 import UIKit
 import UserNotifications
@@ -139,6 +141,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
 
+        if let options = Self.firebaseOptions {
+            FirebaseApp.configure(options: options)
+        }
         let notificationCenter = UNUserNotificationCenter.current()
         notificationCenter.delegate = self
         notificationCenter.setNotificationCategories([ReachFive.cibaNotificationCategory])
@@ -262,6 +267,11 @@ extension AppDelegate {
     @MainActor static var pushDeviceStatus = "Waiting for APNs token"
     @MainActor static var notificationsAllowed: Bool?
 
+    /// The Firebase project of `Firebase/GoogleService-Info.plist`, which is not committed: with it, the device
+    /// registers through FCM, without it through APNs
+    static let firebaseOptions = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist", inDirectory: "Firebase")
+        .flatMap(FirebaseOptions.init(contentsOfFile:))
+
     /// Registers the device for the logged-in user, once both the APNs token and an access token are known:
     /// at each launch, and after each login.
     @MainActor
@@ -277,12 +287,18 @@ extension AppDelegate {
             let environment = ApnsEnvironment.production
         #endif
         do {
-            let device = try await withFreshToken(potentiallyStale: authToken) { token in
-                try await reachfive().registerPushDevice(.apns(deviceToken: deviceToken, environment: environment), authToken: token)
+            let pushToken: PushToken = if firebaseOptions != nil {
+                try await .fcm(apnsDeviceToken: deviceToken, environment: environment)
+            } else {
+                .apns(deviceToken: deviceToken, environment: environment)
             }
+            let device = try await withFreshToken(potentiallyStale: authToken) { token in
+                try await reachfive().registerPushDevice(pushToken, authToken: token)
+            }
+            let provider = firebaseOptions != nil ? "FCM" : "APNs"
             UserDefaults.standard.set(device.id, forKey: "pushDeviceId")
-            print("Push device registered: \(device.id) \(device.maskedToken)")
-            pushDeviceStatus = "Registered \(device.maskedToken)"
+            print("Push device registered through \(provider): \(device.id) \(device.maskedToken)")
+            pushDeviceStatus = "Registered \(device.maskedToken) via \(provider)"
         } catch {
             print("Push device registration failed: \(error)")
             pushDeviceStatus = "Failed: \(error.localizedDescription)"
