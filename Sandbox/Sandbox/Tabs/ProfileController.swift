@@ -298,6 +298,9 @@ extension ProfileController {
             } else {
                 nil
             }
+            if let authToken {
+                await AppDelegate.pushRegistration().unregister(authToken: authToken)
+            }
             try? await AppDelegate.reachfive().logout(webSessionLogout: request, revoke: token)
             AppDelegate.storage.removeToken()
             self.navigationController?.popViewController(animated: true)

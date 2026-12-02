@@ -81,4 +81,19 @@ final class PushRegistration {
             state = .failed(error)
         }
     }
+
+    /// Unregisters the device at logout, so that the user's pushes stop reaching it. Called before the access token is
+    /// revoked, since the token is needed for the call.
+    func unregister(authToken: AuthToken) async {
+        guard case let .registered(device) = state else { return }
+        do {
+            try await AppDelegate.withFreshToken(potentiallyStale: authToken) { token in
+                try await AppDelegate.reachfive().unregisterPushDevice(id: device.id, authToken: token)
+            }
+            print("Push device unregistered: \(device.id) \(device.maskedToken)")
+        } catch {
+            print("Push device unregistration failed: \(error)")
+        }
+        state = .notLoggedIn
+    }
 }
