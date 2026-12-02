@@ -45,14 +45,13 @@ class CibaApprovalViewController: UIViewController {
     }
 
     @IBAction func approve(_ sender: Any) {
-        let context = LAContext()
-        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Approve the sign-in") { success, error in
-            Task { @MainActor in
-                if success {
-                    self.decide(.approve)
-                } else {
-                    self.requestLabel.text = "Authentication failed: \(error?.localizedDescription ?? "")"
-                }
+        Task {
+            do {
+                // Returns true or throws
+                _ = try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Approve the sign-in")
+                decide(.approve)
+            } catch {
+                requestLabel.text = "Authentication failed: \(error.localizedDescription)"
             }
         }
     }

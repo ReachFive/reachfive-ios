@@ -147,9 +147,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let notificationCenter = UNUserNotificationCenter.current()
         notificationCenter.delegate = self
         notificationCenter.setNotificationCategories([ReachFive.cibaNotificationCategory])
-        notificationCenter.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
-            print("Notification authorization granted=\(granted) error=\(String(describing: error))")
-            Task { @MainActor in Self.notificationsAllowed = granted }
+        Task {
+            do {
+                let granted = try await notificationCenter.requestAuthorization(options: [.alert, .sound, .badge])
+                print("Notification authorization granted=\(granted)")
+                Self.notificationsAllowed = granted
+            } catch {
+                print("Notification authorization failed: \(error)")
+            }
         }
         // The device token does not depend on the user's answer to the authorization prompt
         application.registerForRemoteNotifications()
