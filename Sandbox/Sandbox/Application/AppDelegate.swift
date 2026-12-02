@@ -1,9 +1,7 @@
 import AuthenticationServices
-import FirebaseCore
 import Foundation
 import Reach5
 import Reach5Facebook
-import Reach5Firebase
 import Reach5Google
 import UIKit
 import UserNotifications
@@ -81,6 +79,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return app.reachfive
     }
 
+    let pushRegistration = PushRegistration()
+
+    @MainActor
+    static func pushRegistration() -> PushRegistration {
+        let app = UIApplication.shared.delegate as! AppDelegate
+        return app.pushRegistration
+    }
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("application:didFinishLaunchingWithOptions:\(launchOptions ?? [:])")
 
@@ -141,9 +147,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
 
-        if let options = Self.firebaseOptions {
-            FirebaseApp.configure(options: options)
-        }
         let notificationCenter = UNUserNotificationCenter.current()
         notificationCenter.delegate = self
         notificationCenter.setNotificationCategories([ReachFive.cibaNotificationCategory])
@@ -151,7 +154,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             do {
                 let granted = try await notificationCenter.requestAuthorization(options: [.alert, .sound, .badge])
                 print("Notification authorization granted=\(granted)")
-                Self.notificationsAllowed = granted
             } catch {
                 print("Notification authorization failed: \(error)")
             }
@@ -164,13 +166,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         print("APNs device token: \(deviceToken.map { String(format: "%02x", $0) }.joined())")
-        Self.apnsDeviceToken = deviceToken
-        Task { await Self.registerPushDevice() }
+        pushRegistration.didReceive(apnsDeviceToken: deviceToken)
     }
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         print("APNs registration failed: \(error)")
-        Self.pushDeviceStatus = "APNs failed: \(error.localizedDescription)"
+        pushRegistration.didFailToReceiveToken(error)
     }
 
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
@@ -265,51 +266,6 @@ extension UITableView {
 }
 
 // MARK: - Push notifications and CIBA
-
-extension AppDelegate {
-    @MainActor static var apnsDeviceToken: Data?
-    /// What the profile shows of the push registration, which otherwise only reaches the console
-    @MainActor static var pushDeviceStatus = "Waiting for APNs token"
-    @MainActor static var notificationsAllowed: Bool?
-
-    /// The Firebase project of `Firebase/GoogleService-Info.plist`, which is not committed: with it, the device
-    /// registers through FCM, without it through APNs
-    static let firebaseOptions = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist", inDirectory: "Firebase")
-        .flatMap(FirebaseOptions.init(contentsOfFile:))
-
-    /// Registers the device for the logged-in user, once both the APNs token and an access token are known:
-    /// at each launch, and after each login.
-    @MainActor
-    static func registerPushDevice() async {
-        guard let deviceToken = apnsDeviceToken else { return }
-        guard let authToken = storage.getToken() else {
-            pushDeviceStatus = "Not logged in"
-            return
-        }
-        #if DEBUG
-            let environment = ApnsEnvironment.sandbox
-        #else
-            let environment = ApnsEnvironment.production
-        #endif
-        do {
-            let pushToken: PushToken = if firebaseOptions != nil {
-                try await .fcm(apnsDeviceToken: deviceToken, environment: environment)
-            } else {
-                .apns(deviceToken: deviceToken, environment: environment)
-            }
-            let device = try await withFreshToken(potentiallyStale: authToken) { token in
-                try await reachfive().registerPushDevice(pushToken, authToken: token)
-            }
-            let provider = firebaseOptions != nil ? "FCM" : "APNs"
-            UserDefaults.standard.set(device.id, forKey: "pushDeviceId")
-            print("Push device registered through \(provider): \(device.id) \(device.maskedToken)")
-            pushDeviceStatus = "Registered \(device.maskedToken) via \(provider)"
-        } catch {
-            print("Push device registration failed: \(error)")
-            pushDeviceStatus = "Failed: \(error.localizedDescription)"
-        }
-    }
-}
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {

@@ -1,6 +1,7 @@
 import Foundation
 import Reach5
 import UIKit
+import UserNotifications
 
 struct Field {
     let name: String
@@ -186,14 +187,12 @@ extension ProfileController: UITableViewDelegate {
                     }
                 }
             case .PushDevice:
-                guard AppDelegate.apnsDeviceToken != nil else {
+                let pushRegistration = AppDelegate.pushRegistration()
+                guard pushRegistration.apnsDeviceToken != nil else {
                     UIApplication.shared.registerForRemoteNotifications()
                     return
                 }
-                Task {
-                    await AppDelegate.registerPushDevice()
-                    tableView.reloadRows(at: [indexPath], with: .none)
-                }
+                Task { await pushRegistration.register() }
             case .CibaRequest:
                 let storyboard = UIStoryboard(name: "Main", bundle: nil)
                 navigationController?.pushViewController(storyboard.instantiateViewController(withIdentifier: "CibaApprovalViewController"), animated: true)
@@ -352,8 +351,8 @@ extension ProfileController: UITableViewDataSource {
         case .PushDevice:
             cell.textLabel?.text = "Push Device"
             cell.accessoryType = .none
-            let alerts = AppDelegate.notificationsAllowed == false ? " · alerts off" : ""
-            cell.detailTextLabel?.text = AppDelegate.pushDeviceStatus + alerts
+            let alerts = alertsEnabled == false ? " · alerts off" : ""
+            cell.detailTextLabel?.text = pushDeviceStatus(AppDelegate.pushRegistration()) + alerts
         case .CibaRequest:
             cell.textLabel?.text = "Pending CIBA Request"
         }
@@ -517,4 +516,31 @@ extension ProfileController: UITableViewDataSource {
 //            return UIMenu(title: "Actions", children: children)
 //        }
 //    }
+}
+
+// MARK: - Push device
+
+extension ProfileController {
+    func pushDeviceStatus(_ registration: PushRegistration) -> String {
+        switch registration.state {
+        case .waitingForToken: "Waiting for APNs token"
+        case let .tokenFailed(error): "APNs failed: \(error.localizedDescription)"
+        case .notLoggedIn: "Not logged in"
+        case let .registered(device): "Registered \(device.maskedToken) via \(registration.provider.rawValue)"
+        case let .failed(error): "Failed: \(error.localizedDescription)"
+        }
+    }
+
+    /// Reads whether the system shows this app's alerts, which the user may change in the Settings app at any time
+    func refreshAlertsEnabled() {
+        Task {
+            alertsEnabled = await UNUserNotificationCenter.current().notificationSettings().alertSetting == .enabled
+            reloadPushDeviceRow()
+        }
+    }
+
+    func reloadPushDeviceRow() {
+        guard isViewLoaded else { return }
+        profileData.reloadRows(at: [IndexPath(row: SecurityRows.PushDevice.rawValue, section: Section.Security.rawValue)], with: .none)
+    }
 }
