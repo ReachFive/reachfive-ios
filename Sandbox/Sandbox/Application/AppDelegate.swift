@@ -221,8 +221,8 @@ extension AppDelegate {
     static func withFreshToken<T>(potentiallyStale token: AuthToken, _ body: (_ refreshableToken: AuthToken) async throws -> T) async throws -> T {
         do {
             return try await body(token)
-        } catch let ReachFiveError.AuthFailure(_, apiError) where apiError?.errorMessageKey == "error.accessToken.freshness" {
-            // Automatically refresh the token if it is stale
+        } catch let ReachFiveError.AuthFailure(_, apiError) where ["error.accessToken.freshness", "error.accessToken.expired"].contains(apiError?.errorMessageKey) {
+            // Automatically refresh the token if it is stale or expired
             let freshToken = try await reachfive().refreshAccessToken(authToken: token)
             AppDelegate.storage.setToken(freshToken)
             return try await body(freshToken)
