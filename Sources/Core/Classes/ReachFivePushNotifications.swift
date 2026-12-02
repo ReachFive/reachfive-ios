@@ -18,15 +18,14 @@ extension ReachFive {
 
     /// Registers this device to receive push notifications for the user of `authToken`, or refreshes its registration.
     ///
-    /// Call it after each login and at each launch with the token from
-    /// `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`: it is idempotent on the token.
+    /// Call it after each login and at each launch: it is idempotent on the token. The token is either the APNs device
+    /// token from `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`, or the FCM registration token
+    /// that `Reach5Firebase` obtains from it, depending on the provider the account sends iOS notifications with.
     /// Keep the returned ``PushDevice/id`` to call ``unregisterPushDevice(id:authToken:)`` at logout.
-    public func registerPushDevice(deviceToken: Data, environment: ApnsEnvironment, authToken: AuthToken) async throws -> PushDevice {
+    public func registerPushDevice(_ token: PushToken, authToken: AuthToken) async throws -> PushDevice {
         let request = PushDeviceRegistrationRequest(
-            pushToken: deviceToken.map { String(format: "%02x", $0) }.joined(),
-            appVersion: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
-            environment: environment,
-            topic: Bundle.main.bundleIdentifier ?? ""
+            token: token,
+            appVersion: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
         )
         return try await reachFiveApi.registerPushDevice(request: request, authToken: authToken)
     }

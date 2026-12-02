@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New features
+- Push notifications: `registerPushDevice(_:authToken:)` registers the device with a `PushToken`, either an APNs device token (`.apns`) or an FCM registration token (`.fcm`, obtained with the new `Reach5Firebase` extension), and `unregisterPushDevice(id:authToken:)` removes it.
+
 ## v11.2.0
 
 ### New features

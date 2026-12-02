@@ -278,7 +278,7 @@ extension AppDelegate {
         #endif
         do {
             let device = try await withFreshToken(potentiallyStale: authToken) { token in
-                try await reachfive().registerPushDevice(deviceToken: deviceToken, environment: environment, authToken: token)
+                try await reachfive().registerPushDevice(.apns(deviceToken: deviceToken, environment: environment), authToken: token)
             }
             UserDefaults.standard.set(device.id, forKey: "pushDeviceId")
             print("Push device registered: \(device.id) \(device.maskedToken)")
