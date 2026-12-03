@@ -49,5 +49,5 @@ DerivedData/
 
 Pods
 
-# Firebase configuration of a developer, see Sandbox/Sandbox/Application/Firebase/README.md
+# Firebase configuration of a developer, see CONTRIBUTING.md
 Sandbox/Application/Firebase/GoogleService-Info.plist
