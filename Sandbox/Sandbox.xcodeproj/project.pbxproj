@@ -40,6 +40,7 @@
 		2AFF7DE9296F1EB900514B47 /* ActionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFF7DE8296F1EB900514B47 /* ActionController.swift */; };
 		3414A7CD22DDD39C00CF393A /* ProfileController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3414A7CC22DDD39C00CF393A /* ProfileController.swift */; };
 		341731FE229D6B6400681CFD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 341731FD229D6B6400681CFD /* AppDelegate.swift */; };
+		9A5E0001A1B2C3D4E5F60001 /* PushRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5E0002A1B2C3D4E5F60002 /* PushRegistration.swift */; };
 		34173200229D6B6400681CFD /* LoginWithProvidersController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 341731FF229D6B6400681CFD /* LoginWithProvidersController.swift */; };
 		34173203229D6B6400681CFD /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 34173201229D6B6400681CFD /* Main.storyboard */; };
 		34173205229D6B6400681CFD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 34173204229D6B6400681CFD /* Assets.xcassets */; };
@@ -48,12 +49,14 @@
 		A1C0FFEE22FB06E50009EC84 /* PasswordlessVerificationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE22FB06E50009EC85 /* PasswordlessVerificationController.swift */; };
 		3417FF7022FB11CD0009EC84 /* LoginWithPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3417FF6F22FB11CD0009EC84 /* LoginWithPasswordController.swift */; };
 		34797ABD22A9607D00ED093C /* SignupController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34797ABC22A9607D00ED093C /* SignupController.swift */; };
-		349E16EC230BEBBF002EA06B /* UpdatePasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 349E16EB230BEBBF002EA06B /* UpdatePasswordController.swift */; };
+		CA11BA022FD0000000C1BA01 /* CibaApprovalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA11BA012FD0000000C1BA01 /* CibaApprovalViewController.swift */; };
 		9987CBB32FCDD182006DF706 /* SessionDevicesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9987CBB22FCDD17B006DF706 /* SessionDevicesViewController.swift */; };
 		99E4472F2B863AB300EC7559 /* ProfileContentTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E4472E2B863AB300EC7559 /* ProfileContentTableView.swift */; };
 		A00000022E2ED7F100B26535 /* SessionDeviceCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000012E2ED7F100B26535 /* SessionDeviceCell.swift */; };
 		A00000042E2ED7F100B26535 /* SessionDeviceCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = A00000032E2ED7F100B26535 /* SessionDeviceCell.xib */; };
 		C6EEC530F16EF82235782A02 /* Reach5Google in Frameworks */ = {isa = PBXBuildFile; productRef = CB15BDBAAAF7ED1712FC9E35 /* Reach5Google */; };
+		FB5E0001A1B2C3D4E5F60001 /* Reach5Firebase in Frameworks */ = {isa = PBXBuildFile; productRef = FB5E0002A1B2C3D4E5F60002 /* Reach5Firebase */; };
+		FB5E0003A1B2C3D4E5F60003 /* Firebase in Resources */ = {isa = PBXBuildFile; fileRef = FB5E0004A1B2C3D4E5F60004 /* Firebase */; };
 		EA91A0276CEFFE580E9C24DD /* SignupPasskeyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA91A17236291622417196AE /* SignupPasskeyController.swift */; };
 		EA91A44398415C17C88BD067 /* LoginPasskeyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA91AFCB7679A47D752EA6B3 /* LoginPasskeyController.swift */; };
 		EA91ACDEBA85D43349D63550 /* SecureStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA91A294C5DD405D6A38ADCC /* SecureStorage.swift */; };
@@ -101,16 +104,18 @@
 		3414A7CC22DDD39C00CF393A /* ProfileController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileController.swift; sourceTree = "<group>"; };
 		341731FA229D6B6400681CFD /* Sandbox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sandbox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		341731FD229D6B6400681CFD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		9A5E0002A1B2C3D4E5F60002 /* PushRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushRegistration.swift; sourceTree = "<group>"; };
 		341731FF229D6B6400681CFD /* LoginWithProvidersController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginWithProvidersController.swift; sourceTree = "<group>"; };
 		34173202229D6B6400681CFD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		34173204229D6B6400681CFD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FB5E0004A1B2C3D4E5F60004 /* Firebase */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Firebase; sourceTree = "<group>"; };
 		34173207229D6B6400681CFD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		34173209229D6B6400681CFD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3417FF6D22FB06E50009EC84 /* PasswordlessController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordlessController.swift; sourceTree = "<group>"; };
 		A1C0FFEE22FB06E50009EC85 /* PasswordlessVerificationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordlessVerificationController.swift; sourceTree = "<group>"; };
 		3417FF6F22FB11CD0009EC84 /* LoginWithPasswordController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginWithPasswordController.swift; sourceTree = "<group>"; };
 		34797ABC22A9607D00ED093C /* SignupController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupController.swift; sourceTree = "<group>"; };
-		349E16EB230BEBBF002EA06B /* UpdatePasswordController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePasswordController.swift; sourceTree = "<group>"; };
+		CA11BA012FD0000000C1BA01 /* CibaApprovalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CibaApprovalViewController.swift; sourceTree = "<group>"; };
 		9987CBB22FCDD17B006DF706 /* SessionDevicesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDevicesViewController.swift; sourceTree = "<group>"; };
 		99E4472E2B863AB300EC7559 /* ProfileContentTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileContentTableView.swift; sourceTree = "<group>"; };
 		A00000012E2ED7F100B26535 /* SessionDeviceCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDeviceCell.swift; sourceTree = "<group>"; };
@@ -135,6 +140,7 @@
 			files = (
 				21C31F2F41D355036C304D7A /* Reach5 in Frameworks */,
 				C6EEC530F16EF82235782A02 /* Reach5Google in Frameworks */,
+				FB5E0001A1B2C3D4E5F60001 /* Reach5Firebase in Frameworks */,
 				1EC4821C8525C7504E83C7C2 /* Reach5Facebook in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -145,12 +151,12 @@
 		2A65D1202E4252BB004B0004 /* Profile subviews */ = {
 			isa = PBXGroup;
 			children = (
+				CA11BA012FD0000000C1BA01 /* CibaApprovalViewController.swift */,
 				9987CBB22FCDD17B006DF706 /* SessionDevicesViewController.swift */,
 				2A65D1212E4253BE004B0004 /* MfaController.swift */,
 				2A65D1222E4253BE004B0004 /* PasskeyCredentialController.swift */,
 				2A1957112E42143D008393DB /* TokenDetailsViewController.swift */,
 				2A65D1272E44BD90004B0004 /* TrustedDevicesViewController.swift */,
-				349E16EB230BEBBF002EA06B /* UpdatePasswordController.swift */,
 			);
 			path = "Profile subviews";
 			sourceTree = "<group>";
@@ -197,7 +203,9 @@
 				2A18F2C4293E6C6F007C824C /* Sandbox.entitlements */,
 				34173209229D6B6400681CFD /* Info.plist */,
 				341731FD229D6B6400681CFD /* AppDelegate.swift */,
+				9A5E0002A1B2C3D4E5F60002 /* PushRegistration.swift */,
 				34173204229D6B6400681CFD /* Assets.xcassets */,
+				FB5E0004A1B2C3D4E5F60004 /* Firebase */,
 				34173206229D6B6400681CFD /* LaunchScreen.storyboard */,
 				34173201229D6B6400681CFD /* Main.storyboard */,
 			);
@@ -346,6 +354,7 @@
 			packageProductDependencies = (
 				3181DA566F37A71436C0220A /* Reach5 */,
 				CB15BDBAAAF7ED1712FC9E35 /* Reach5Google */,
+				FB5E0002A1B2C3D4E5F60002 /* Reach5Firebase */,
 				461F45794127FA82F5D977CD /* Reach5Facebook */,
 			);
 			productName = Sandbox;
@@ -383,6 +392,7 @@
 			packageReferences = (
 				6F9E25C9F51FCB60F51FE8CF /* XCLocalSwiftPackageReference ".." */,
 				9D215DAECDC7C46D47D06E82 /* XCLocalSwiftPackageReference "reachfive-ios-google" */,
+				FB5E0005A1B2C3D4E5F60005 /* XCLocalSwiftPackageReference "reachfive-ios-firebase" */,
 				0394FC1AEC04F0765E2A017C /* XCLocalSwiftPackageReference "reachfive-ios-facebook" */,
 			);
 			productRefGroup = 341731FB229D6B6400681CFD /* Products */;
@@ -406,6 +416,7 @@
 				2A1957192E423904008393DB /* DecodedTokenView.xib in Resources */,
 				259207C998BAACBF3E815789 /* CaptchaView.xib in Resources */,
 				34173205229D6B6400681CFD /* Assets.xcassets in Resources */,
+				FB5E0003A1B2C3D4E5F60003 /* Firebase in Resources */,
 				34173203229D6B6400681CFD /* Main.storyboard in Resources */,
 				2A1957042E4111BF008393DB /* LogoutCell.xib in Resources */,
 				2A1957052E4111BF008393DB /* ProfileContactInfoCell.xib in Resources */,
@@ -450,18 +461,19 @@
 				2A1957022E4111BF008393DB /* LogoutCell.swift in Sources */,
 				2A1957032E4111BF008393DB /* ProfileContactInfoCell.swift in Sources */,
 				2AFF7DE9296F1EB900514B47 /* ActionController.swift in Sources */,
-				349E16EC230BEBBF002EA06B /* UpdatePasswordController.swift in Sources */,
 				2A0757FB296F69E30072869F /* PasskeyNonDiscoverableController.swift in Sources */,
 				2A19571A2E423904008393DB /* DecodedTokenView.swift in Sources */,
 				2A1957142E4214D9008393DB /* UIViewController+Handling.swift in Sources */,
 				2AB299EF2C0E29F900D0C5C8 /* RecoveryEndController.swift in Sources */,
 				99E4472F2B863AB300EC7559 /* ProfileContentTableView.swift in Sources */,
 				2AB299ED2C0E29E300D0C5C8 /* RecoveryStartController.swift in Sources */,
+				CA11BA022FD0000000C1BA01 /* CibaApprovalViewController.swift in Sources */,
 				9987CBB32FCDD182006DF706 /* SessionDevicesViewController.swift in Sources */,
 				2A0757F9296F49B10072869F /* PasskeyAutoFillController.swift in Sources */,
 				2A1079E929721DAC00431655 /* NativePasswordController.swift in Sources */,
 				2AB299F12C0E2AB900D0C5C8 /* RecoveryVerificationController.swift in Sources */,
 				341731FE229D6B6400681CFD /* AppDelegate.swift in Sources */,
+				9A5E0001A1B2C3D4E5F60001 /* PushRegistration.swift in Sources */,
 				2AE326BD2E3931D1007D6763 /* DemoController.swift in Sources */,
 				3414A7CD22DDD39C00CF393A /* ProfileController.swift in Sources */,
 				3417FF6E22FB06E50009EC84 /* PasswordlessController.swift in Sources */,
@@ -562,7 +574,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -618,7 +630,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -639,7 +651,7 @@
 				INFOPLIST_FILE = Sandbox/Application/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Sandbox;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -666,7 +678,7 @@
 				INFOPLIST_FILE = Sandbox/Application/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Sandbox;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -706,6 +718,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		FB5E0005A1B2C3D4E5F60005 /* XCLocalSwiftPackageReference "reachfive-ios-firebase" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../reachfive-ios-firebase";
+		};
 		0394FC1AEC04F0765E2A017C /* XCLocalSwiftPackageReference "reachfive-ios-facebook" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../../reachfive-ios-facebook";
@@ -721,6 +737,11 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		FB5E0002A1B2C3D4E5F60002 /* Reach5Firebase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FB5E0005A1B2C3D4E5F60005 /* XCLocalSwiftPackageReference "reachfive-ios-firebase" */;
+			productName = Reach5Firebase;
+		};
 		3181DA566F37A71436C0220A /* Reach5 */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 6F9E25C9F51FCB60F51FE8CF /* XCLocalSwiftPackageReference ".." */;

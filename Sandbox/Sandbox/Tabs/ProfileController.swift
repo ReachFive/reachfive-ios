@@ -43,6 +43,9 @@ class ProfileController: UIViewController {
 
     var clearTokenObserver: NSObjectProtocol?
     var setTokenObserver: NSObjectProtocol?
+    var pushRegistrationObserver: NSObjectProtocol?
+    /// `nil` until the notification settings are read
+    var alertsEnabled: Bool?
 
     var emailMfaVerifyNotification: NSObjectProtocol?
     var emailVerificationNotification: NSObjectProtocol?
@@ -97,6 +100,10 @@ class ProfileController: UIViewController {
             self.didLogin()
         }
 
+        pushRegistrationObserver = NotificationCenter.default.addObserver(forName: .PushRegistrationDidChange, object: nil, queue: nil) { [weak self] _ in
+            Task { @MainActor in self?.reloadPushDeviceRow() }
+        }
+
         authToken = AppDelegate.storage.getToken()
         if authToken != nil {
             profileTabBarItem.image = SandboxTabBarController.tokenPresent
@@ -128,6 +135,7 @@ class ProfileController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         print("ProfileController.viewWillAppear")
         fetchData()
+        refreshAlertsEnabled()
     }
 
     func fetchData() {
@@ -289,6 +297,9 @@ extension ProfileController {
                 authToken
             } else {
                 nil
+            }
+            if let authToken {
+                await AppDelegate.pushRegistration().unregister(authToken: authToken)
             }
             try? await AppDelegate.reachfive().logout(webSessionLogout: request, revoke: token)
             AppDelegate.storage.removeToken()

@@ -4,6 +4,7 @@ import Reach5
 import Reach5Facebook
 import Reach5Google
 import UIKit
+import UserNotifications
 
 #if targetEnvironment(macCatalyst)
 // we don't add WeChat by default in order to be able to launch the app on mac Catalyst in order to test on local (more easily than with a simulator)
@@ -78,6 +79,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return app.reachfive
     }
 
+    let pushRegistration = PushRegistration()
+
+    @MainActor
+    static func pushRegistration() -> PushRegistration {
+        let app = UIApplication.shared.delegate as! AppDelegate
+        return app.pushRegistration
+    }
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("application:didFinishLaunchingWithOptions:\(launchOptions ?? [:])")
 
@@ -138,7 +147,31 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
 
+        let notificationCenter = UNUserNotificationCenter.current()
+        notificationCenter.delegate = self
+        notificationCenter.setNotificationCategories([ReachFive.cibaNotificationCategory])
+        Task {
+            do {
+                let granted = try await notificationCenter.requestAuthorization(options: [.alert, .sound, .badge])
+                print("Notification authorization granted=\(granted)")
+            } catch {
+                print("Notification authorization failed: \(error)")
+            }
+        }
+        // The device token does not depend on the user's answer to the authorization prompt
+        application.registerForRemoteNotifications()
+
         return reachfive.application(application, didFinishLaunchingWithOptions: launchOptions)
+    }
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        print("APNs device token: \(deviceToken.map { String(format: "%02x", $0) }.joined())")
+        pushRegistration.didReceive(apnsDeviceToken: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        print("APNs registration failed: \(error)")
+        pushRegistration.didFailToReceiveToken(error)
     }
 
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
@@ -194,8 +227,8 @@ extension AppDelegate {
     static func withFreshToken<T>(potentiallyStale token: AuthToken, _ body: (_ refreshableToken: AuthToken) async throws -> T) async throws -> T {
         do {
             return try await body(token)
-        } catch let ReachFiveError.AuthFailure(_, apiError) where apiError?.errorMessageKey == "error.accessToken.freshness" {
-            // Automatically refresh the token if it is stale
+        } catch let ReachFiveError.AuthFailure(_, apiError) where ["error.accessToken.freshness", "error.accessToken.expired"].contains(apiError?.errorMessageKey) {
+            // Automatically refresh the token if it is stale or expired
             let freshToken = try await reachfive().refreshAccessToken(authToken: token)
             AppDelegate.storage.setToken(freshToken)
             return try await body(freshToken)
@@ -229,5 +262,37 @@ extension UITableView {
         cell.contentConfiguration = content
 
         return cell
+    }
+}
+
+// MARK: - Push notifications and CIBA
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
+    }
+
+    @MainActor
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        guard let ciba = CibaNotification(userInfo: response.notification.request.content.userInfo) else { return }
+        print("CIBA notification response: \(response.actionIdentifier) auth_req_id=\(ciba.authReqId)")
+        if response.actionIdentifier == CibaNotification.denyActionIdentifier {
+            // Denying needs no authentication: it is handled in the background, without opening the app
+            guard let authToken = Self.storage.getToken() else { return }
+            do {
+                try await Self.withFreshToken(potentiallyStale: authToken) { token in
+                    try await reachfive.decideCibaRequest(authReqId: ciba.authReqId, decision: .deny, authToken: token)
+                }
+                print("CIBA request denied")
+            } catch {
+                print("CIBA deny failed: \(error)")
+            }
+            return
+        }
+        // A tap or Approve: show the request, which the user approves only after authenticating again
+        guard let rootViewController = window?.rootViewController else { return }
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let approval = UINavigationController(rootViewController: storyboard.instantiateViewController(withIdentifier: "CibaApprovalViewController"))
+        (rootViewController.presentedViewController ?? rootViewController).present(approval, animated: true)
     }
 }

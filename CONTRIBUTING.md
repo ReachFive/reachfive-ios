@@ -1,6 +1,6 @@
 # Running the Demo Application
 
-Check out `reachfive-ios-google` and `reachfive-ios-facebook` next to this repository, then open `Sandbox/Sandbox.xcodeproj` in Xcode: Reach5, Reach5Google and Reach5Facebook are resolved automatically as local Swift packages (`../`, `../../reachfive-ios-google`, `../../reachfive-ios-facebook`).
+Check out `reachfive-ios-google`, `reachfive-ios-facebook` and `reachfive-ios-firebase` next to this repository, then open `Sandbox/Sandbox.xcodeproj` in Xcode: Reach5, Reach5Google, Reach5Facebook and Reach5Firebase are resolved automatically as local Swift packages (`../`, `../../reachfive-ios-google`, `../../reachfive-ios-facebook`, `../../reachfive-ios-firebase`).
 
 The directory holding this repository has to be named `reachfive-ios`. SwiftPM derives the identity of a local package from its directory name, so under any other name (a git worktree, for instance) it sees two distinct packages both defining `Reach5` and refuses to resolve the graph:
 ```
@@ -59,6 +59,15 @@ You must have the scheme registered in `Allowed Callback URLs`.<br>
 You should also enforce PKCE and enable Refresh Tokens.<br>
 If you want to use Passkeys, you must have the `Webauthn` feature activated on your account, and add your domain in `Allowed Origins` like this: `https://integ-sandbox-squad2.reach5.dev`.<br>
 Note the `https://` here that was not present in the `SdkConfig`.
+
+#### Receive push notifications through FCM
+
+Put the `GoogleService-Info.plist` of a Firebase project in `Sandbox/Sandbox/Application/Firebase/` to receive push
+notifications through Firebase Cloud Messaging (FCM). Without it, the Sandbox registers its device with its APNs token.
+
+The file is not committed (see `.gitignore`). The Firebase project needs an iOS app with the bundle ID of the Sandbox,
+and the APNs authentication key (Cloud Messaging settings). The ReachFive account needs the FCM provider, set up
+with a service account key of the same project.
 
 #### Run Sandbox on a real device
 To run your app on a device and not just the simulator (to use Passkeys for example), you need to enable "Developer Mode".<br>
