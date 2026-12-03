@@ -54,8 +54,21 @@ final class PushRegistration {
         state = .tokenFailed(error)
     }
 
+    /// The last registration started, which runs after the previous one and is awaited by ``unregister(authToken:)``
+    private var registration: Task<Void, Never>?
+
     /// Registers the device once both the APNs token and an access token are known: at each launch, and after each login.
     func register() async {
+        let previous = registration
+        let current = Task {
+            await previous?.value
+            await performRegistration()
+        }
+        registration = current
+        await current.value
+    }
+
+    private func performRegistration() async {
         guard let apnsDeviceToken else { return }
         guard let authToken = AppDelegate.storage.getToken() else {
             state = .notLoggedIn
@@ -83,8 +96,10 @@ final class PushRegistration {
     }
 
     /// Unregisters the device at logout, so that the user's pushes stop reaching it. Called before the access token is
-    /// revoked, since the token is needed for the call.
+    /// revoked, since the token is needed for the call. A pending registration is awaited first: otherwise it would
+    /// complete after the logout and leave the device registered.
     func unregister(authToken: AuthToken) async {
+        await registration?.value
         guard case let .registered(device) = state else { return }
         do {
             try await AppDelegate.withFreshToken(potentiallyStale: authToken) { token in
